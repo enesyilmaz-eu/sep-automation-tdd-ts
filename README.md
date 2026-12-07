@@ -37,7 +37,9 @@ Copy-Item .env.example .env
 
 Playwright loads `.env` when it reads its configuration. Existing shell
 environment variables take precedence over values in the file. The `.env` file
-is ignored by Git; do not commit it or share it.
+is ignored by Git; do not commit it or share it. The URL must be a valid HTTP
+or HTTPS URL without embedded credentials. Use HTTPS for remote environments:
+HTTP Basic authentication does not encrypt credentials.
 
 The card-entry helper also accepts `CARD_NUMBER`, `CARD_EXPIRATION_DATE`,
 `CARD_SECURITY_CODE`, and `ZIP_CODE` as environment variables. These are not
@@ -55,9 +57,18 @@ npm run tests
 Run one spec or tests matching a title:
 
 ```powershell
-npx playwright test tests\getting-started\start-refund-date.spec.ts
+npx playwright test start-refund-date.spec.ts
 npx playwright test --grep "refund date"
 ```
+
+The equivalent npm scripts accept arguments after `--`:
+
+```powershell
+npm run test:specific -- start-refund-date.spec.ts
+npm run test:tag -- "@smoke"
+```
+
+Add a tag to a test title before selecting it by tag.
 
 View the HTML report after a run:
 
@@ -67,8 +78,9 @@ npm run report
 
 The current configuration runs Google Chrome with one worker and one retry.
 It is headed locally and headless when `CI` is set. Traces are recorded on the
-first retry. Reports, traces, and screenshots can contain sensitive information;
-handle them accordingly.
+first retry, and failure screenshots are included in test artifacts. Reports,
+traces, and screenshots can contain sensitive information; handle them
+accordingly.
 
 ## GitHub Actions
 
@@ -84,7 +96,7 @@ This workflow checks and tests the framework; it does not deploy an application.
 
 - `tests\` — specs grouped by checkout step.
 - `pages\` — page objects containing locators and actions.
-- `utilities\` — shared fixture, checkout helpers, and JSON data reader.
+- `utilities\` — shared fixture, configuration, checkout helpers, and JSON data reader.
 - `data\` — expected product data.
 - `playwright.config.ts` — environment loading, browser, runner, and reporting settings.
 - `tsconfig.json` — TypeScript settings.
@@ -93,7 +105,7 @@ This workflow checks and tests the framework; it does not deploy an application.
 ## Current limitations
 
 The suite covers a small subset of the checkout flow, and several specs note
-remaining scenarios. Expected product dates in `data\qa_data.json` are fixed
-and may not match another environment. The configured URL and credentials must
+remaining scenarios. Update the fixed product dates in `data\qa_data.json` to
+match the test environment before running date checks. The configured URL and credentials must
 be supplied in `.env` locally or as GitHub Actions secrets; actual payment
 submission should only be tested in an approved sandbox.

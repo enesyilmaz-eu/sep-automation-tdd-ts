@@ -18,6 +18,11 @@ test.describe("Next button on selecting payment page", () => {
         await expect(paymentPlanPage.inactiveNextButton).toBeDisabled();
     });
 
+    test('Verify that the next button is enabled after selecting upfront payment', async () => {
+        await paymentPlanPage.selectPaymentPlan("upfront");
+        await expect(paymentPlanPage.activeNextButton).toBeEnabled();
+    });
+
     //TODO Complete the other remaining tests of this user story ...
    
 

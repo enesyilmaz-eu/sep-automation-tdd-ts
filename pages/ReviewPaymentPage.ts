@@ -100,19 +100,23 @@ export class ReviewPaymentPage extends BasePage {
   public readonly termsAgreementTextPop: Locator 
     = this.locator("//h1[@id='mat-mdc-dialog-title-0']");
 
-  public async enterCardNumber(cardNumber: string = process.env.CARD_NUMBER as string) {
+  public async enterCardNumber(cardNumber = process.env.CARD_NUMBER) {
+    if (!cardNumber) throw new Error("Test card number is required.");
     await this.cardNumberInput.fill(cardNumber);
   }
 
-  public async enterExpiryDate(expiryDate: string = process.env.CARD_EXPIRATION_DATE as string) {
+  public async enterExpiryDate(expiryDate = process.env.CARD_EXPIRATION_DATE) {
+    if (!expiryDate) throw new Error("Test card expiration date is required.");
     await this.expiryDateInput.fill(expiryDate);
   }
 
-  public async enterCVC(cvc: string = process.env.CARD_SECURITY_CODE as string) {
+  public async enterCVC(cvc = process.env.CARD_SECURITY_CODE) {
+    if (!cvc) throw new Error("Test card security code is required.");
     await this.cvcInput.fill(cvc);
   }
 
-  public async enterZipCode(zipCode: string = process.env.ZIP_CODE as string) {
+  public async enterZipCode(zipCode = process.env.ZIP_CODE) {
+    if (!zipCode) throw new Error("Test card ZIP code is required.");
     await this.zipCodeInput.fill(zipCode);
   }
 
